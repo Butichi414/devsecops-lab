@@ -5,20 +5,15 @@ on:
     branches:
       - main
 
-  pull_request:
-    branches:
-      - main
-
-
 jobs:
 
-  test:
+  security-and-test:
 
     runs-on: ubuntu-latest
 
     steps:
 
-    - name: Checkout source code
+    - name: Checkout code
       uses: actions/checkout@v4
 
 
@@ -36,3 +31,14 @@ jobs:
     - name: Run tests
       run: |
         pytest
+
+
+    - name: Install Trivy
+      run: |
+        sudo apt update
+        sudo apt install trivy -y
+
+
+    - name: Scan filesystem
+      run: |
+        trivy fs .
