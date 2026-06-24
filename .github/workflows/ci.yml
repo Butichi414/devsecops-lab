@@ -42,3 +42,6 @@ jobs:
     - name: Scan filesystem
       run: |
         trivy fs .
+    - name: Build Docker Image
+      run: |
+        docker build -t devsecops-app .
